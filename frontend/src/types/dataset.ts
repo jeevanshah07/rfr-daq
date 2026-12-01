@@ -19,5 +19,6 @@ export type SchemaColumn = {
   type: string;
   unit?: string | null;
   display_name?: string;
+  description?: string | null;
   sample_values: string[];
 };

@@ -27,6 +27,24 @@ export function updateDatasetMetadata(
   });
 }
 
+export function updateSensorDescription(
+  name: string,
+  description: string,
+  password: string,
+) {
+  return apiFetch<{ name: string; description: string }>(
+    `/api/sensor-descriptions/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${password}`,
+      },
+      body: JSON.stringify({ description }),
+    },
+  );
+}
+
 export function getSchema(slug: string) {
   return apiFetch<{ columns: SchemaColumn[]; row_count: number }>(
     `/api/datasets/${slug}/schema`,

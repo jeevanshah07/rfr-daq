@@ -429,7 +429,7 @@ export function ChartBuilder({
                           xColumn === col.name ? "font-medium" : undefined
                         }
                       >
-                        {col.display_name || col.name}
+                        <ChannelText column={col} />
                       </CommandItem>
                     ))}
                   </CommandList>
@@ -490,9 +490,7 @@ export function ChartBuilder({
                           className="mr-2 h-4 w-4 shrink-0 accent-button"
                           aria-label={col.display_name || col.name}
                         />
-                        <span className="truncate">
-                          {col.display_name || col.name}
-                        </span>
+                        <ChannelText column={col} />
                       </CommandItem>
                     ))}
                   </CommandList>
@@ -740,5 +738,18 @@ export function ChartBuilder({
         </Button>
       </div>
     </Panel>
+  );
+}
+
+function ChannelText({ column }: { column: SchemaColumn }) {
+  return (
+    <span className="grid min-w-0" title={column.description ?? undefined}>
+      <span className="truncate">{column.display_name || column.name}</span>
+      {column.description && (
+        <span className="truncate text-xs text-muted">
+          {column.description}
+        </span>
+      )}
+    </span>
   );
 }

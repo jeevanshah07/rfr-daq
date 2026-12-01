@@ -16,3 +16,6 @@ def isolated_dataset_storage(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "registry_path", registry_path)
     monkeypatch.setattr(registry, "path", registry_path)
     monkeypatch.setattr(settings, "legacy_registry_path", tmp_path / "none.json")
+    monkeypatch.setattr(
+        settings, "sensor_descriptions_path", tmp_path / "sensor_descriptions.json"
+    )

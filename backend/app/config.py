@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     # Runtime state is untracked; the old tracked file only seeds a fresh state dir.
     registry_path: Path = _STORAGE / "state" / "datasets.json"
     legacy_registry_path: Path = _STORAGE / "datasets.json"
+    # Tracked in git so it can be edited locally or from the web.
+    sensor_descriptions_path: Path = _STORAGE / "sensor_descriptions.json"
+    max_sensor_description_chars: int = 500
     cors_origins: str = "*"
     max_upload_bytes: int = 1024 * 1024 * 1024
     upload_chunk_bytes: int = 1024 * 1024

@@ -13,6 +13,7 @@ from app.models.chart import (
     PreviewRequest,
 )
 from app.models.dataset import DatasetListItem, DatasetMetadata, DatasetRecord
+from app.services import sensor_descriptions
 from app.services.chart_builder import build_chart_payload
 from app.services.csv_reader import (
     apply_filters,
@@ -60,7 +61,8 @@ def update_dataset_metadata(
 @router.get("/{slug}/schema")
 def get_dataset_schema(slug: str) -> dict:
     df, units, row_count = read_dataset_sample_with_units(slug)
-    return {"columns": infer_schema(df, units), "row_count": row_count}
+    columns = infer_schema(df, units, sensor_descriptions.load())
+    return {"columns": columns, "row_count": row_count}
 
 
 @router.post("/{slug}/preview")
