@@ -35,7 +35,6 @@ vi.mock("../components/PlotView", () => ({
 describe("DatasetPage", () => {
   beforeEach(() => {
     vi.mocked(useDatasetSchema).mockReturnValue({
-      setColumns: vi.fn(),
       columns: [
         {
           name: "Time",

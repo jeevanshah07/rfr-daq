@@ -69,7 +69,6 @@ describe("dataset chart display units", () => {
     });
     plot.data = [];
     vi.mocked(useDatasetSchema).mockReturnValue({
-      setColumns: vi.fn(),
       loading: false,
       error: null,
       columns: [
@@ -211,7 +210,6 @@ describe("dataset chart display units", () => {
       sample_values: [],
     }));
     vi.mocked(useDatasetSchema).mockReturnValue({
-      setColumns: vi.fn(),
       columns,
       loading: false,
       error: null,

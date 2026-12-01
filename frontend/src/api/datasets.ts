@@ -27,6 +27,10 @@ export function updateDatasetMetadata(
   });
 }
 
+export function listSensorDescriptions() {
+  return apiFetch<Record<string, string>>("/api/sensor-descriptions");
+}
+
 export function updateSensorDescription(
   name: string,
   description: string,

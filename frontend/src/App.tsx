@@ -10,6 +10,12 @@ const DatasetPage = lazy(() =>
   import("./pages/DatasetPage").then((mod) => ({ default: mod.DatasetPage })),
 );
 
+const SensorDescriptionsPage = lazy(() =>
+  import("./pages/SensorDescriptionsPage").then((mod) => ({
+    default: mod.SensorDescriptionsPage,
+  })),
+);
+
 const CascadiaPage = lazy(() =>
   import("./pages/CascadiaPage").then((mod) => ({ default: mod.CascadiaPage })),
 );
@@ -102,6 +108,9 @@ export default function App() {
           </span>
         </Link>
         <div className="flex items-center gap-2">
+          <Link to="/sensors" className="text-sm font-medium hover:text-button">
+            Sensors
+          </Link>
           <Link
             to="/cascadia"
             className="text-sm font-medium hover:text-button"
@@ -131,6 +140,7 @@ export default function App() {
       >
         <Routes>
           <Route path="/" element={<DatasetListPage />} />
+          <Route path="/sensors" element={<SensorDescriptionsPage />} />
           <Route path="/cascadia" element={<CascadiaPage />} />
           <Route
             path="/datasets/:slug"

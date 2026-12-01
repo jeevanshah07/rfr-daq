@@ -21,5 +21,5 @@ export function useDatasetSchema(slug: string) {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  return { columns, setColumns, loading, error };
+  return { columns, loading, error };
 }

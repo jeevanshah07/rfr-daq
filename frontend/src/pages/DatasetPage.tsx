@@ -36,7 +36,6 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ChartBuilder } from "../components/ChartBuilder";
 import { GpsMap, type GpsCursor } from "../components/GpsMap";
 import { PlotView } from "../components/PlotView";
-import { SensorDescriptionsPanel } from "../components/SensorDescriptionsPanel";
 import {
   exportDataset,
   getChartData,
@@ -873,7 +872,7 @@ function SortableGraphCard({
 
 export function DatasetPage({ theme }: Props) {
   const { slug = "" } = useParams();
-  const { columns, setColumns, loading, error } = useDatasetSchema(slug);
+  const { columns, loading, error } = useDatasetSchema(slug);
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [datasetLoading, setDatasetLoading] = useState(true);
   const [datasetError, setDatasetError] = useState<string | null>(null);
@@ -1426,22 +1425,6 @@ export function DatasetPage({ theme }: Props) {
           </CollapsibleContent>
         </Collapsible>
       </Panel>
-      {!loading && !error && (
-        <SensorDescriptionsPanel
-          columns={columns}
-          password={metadataPassword}
-          onPasswordChange={setMetadataPassword}
-          onSaved={(name, description) =>
-            setColumns((current) =>
-              current.map((column) =>
-                column.name === name
-                  ? { ...column, description: description || null }
-                  : column,
-              ),
-            )
-          }
-        />
-      )}
       {!loading && !error && (
         <GpsMap
           key={slug}
